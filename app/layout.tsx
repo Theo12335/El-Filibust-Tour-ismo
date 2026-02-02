@@ -3,6 +3,7 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Pepe from "@/components/chatbot/Pepe";
+import GlobalDecorations from "@/components/layout/GlobalDecorations";
 
 export const metadata: Metadata = {
   title: "El Filibust-Tour-ismo | Jose Rizal's World Travels",
@@ -35,8 +36,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased min-h-screen flex flex-col">
+        <GlobalDecorations />
         <Header />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 relative">{children}</main>
         <Footer />
         <Pepe />
       </body>

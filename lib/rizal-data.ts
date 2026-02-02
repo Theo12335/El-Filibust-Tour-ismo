@@ -1,97 +1,13 @@
 import { Region, LocationDetails, TimelineItem, City } from "@/types";
 
-// World Map Regions
+// World Map Regions - USA Focus
 export const regions: Region[] = [
-  {
-    id: "europe",
-    name: "Europe",
-    slug: "europe",
-    coordinates: { lat: 48.8566, lng: 2.3522 },
-    period: "1882-1891",
-    shortDescription:
-      "Where Rizal pursued his medical studies, wrote his famous novels, and joined the Propaganda Movement.",
-    color: "#722f37",
-    cities: [
-      {
-        id: "madrid",
-        name: "Madrid",
-        country: "Spain",
-        coordinates: { lat: 40.4168, lng: -3.7038 },
-        period: "1882-1885",
-        shortDescription: "Medical studies at Universidad Central de Madrid",
-      },
-      {
-        id: "barcelona",
-        name: "Barcelona",
-        country: "Spain",
-        coordinates: { lat: 41.3851, lng: 2.1734 },
-        period: "1882, 1883",
-        shortDescription: "First stop in Spain, brief stays during studies",
-      },
-      {
-        id: "paris",
-        name: "Paris",
-        country: "France",
-        coordinates: { lat: 48.8566, lng: 2.3522 },
-        period: "1885-1886",
-        shortDescription:
-          "Studied ophthalmology under Dr. Louis de Wecker",
-      },
-      {
-        id: "heidelberg",
-        name: "Heidelberg",
-        country: "Germany",
-        coordinates: { lat: 49.3988, lng: 8.6724 },
-        period: "1886",
-        shortDescription:
-          "Advanced eye surgery training, completed Noli Me Tangere",
-      },
-      {
-        id: "berlin",
-        name: "Berlin",
-        country: "Germany",
-        coordinates: { lat: 52.52, lng: 13.405 },
-        period: "1886-1887",
-        shortDescription:
-          "Published Noli Me Tangere, scientific research",
-      },
-    ],
-  },
-  {
-    id: "hong-kong-macao",
-    name: "Hong Kong & Macao",
-    slug: "hong-kong-macao",
-    coordinates: { lat: 22.3193, lng: 114.1694 },
-    period: "1888, 1891-1892",
-    shortDescription:
-      "Transit point and later a base for his medical practice and revolutionary planning.",
-    color: "#c9a227",
-    cities: [
-      {
-        id: "hong-kong",
-        name: "Hong Kong",
-        country: "British Hong Kong",
-        coordinates: { lat: 22.3193, lng: 114.1694 },
-        period: "1888, 1891-1892",
-        shortDescription:
-          "Medical practice, planned return to Philippines",
-      },
-      {
-        id: "macao",
-        name: "Macao",
-        country: "Portuguese Macao",
-        coordinates: { lat: 22.1987, lng: 113.5439 },
-        period: "1888",
-        shortDescription: "Brief visit, observed Portuguese colonial life",
-      },
-    ],
-  },
   {
     id: "usa",
     name: "United States",
     slug: "usa",
     coordinates: { lat: 37.7749, lng: -122.4194 },
-    period: "April-May 1888",
+    period: "April 28 - May 16, 1888",
     shortDescription:
       "Transit through America, observing democracy and racial tensions.",
     color: "#3d5a80",
@@ -101,365 +17,91 @@ export const regions: Region[] = [
         name: "San Francisco",
         country: "USA",
         coordinates: { lat: 37.7749, lng: -122.4194 },
-        period: "April 1888",
-        shortDescription: "Arrival in America, quarantine experience",
+        period: "April 28 - May 6, 1888",
+        shortDescription: "Arrival in America, quarantine experience at Palace Hotel",
       },
       {
         id: "oakland",
         name: "Oakland",
         country: "USA",
         coordinates: { lat: 37.8044, lng: -122.2712 },
-        period: "April 1888",
-        shortDescription: "Boarded transcontinental railroad",
+        period: "May 6, 1888",
+        shortDescription: "Boarded transcontinental railroad via ferry",
+      },
+      {
+        id: "chicago",
+        name: "Chicago",
+        country: "USA",
+        coordinates: { lat: 41.8781, lng: -87.6298 },
+        period: "May 11, 1888",
+        shortDescription: "Observed Indian figures at tobacco stores",
+      },
+      {
+        id: "niagara-falls",
+        name: "Niagara Falls",
+        country: "USA/Canada",
+        coordinates: { lat: 43.0962, lng: -79.0377 },
+        period: "May 12, 1888",
+        shortDescription: "Visited the majestic falls on the Canadian side",
       },
       {
         id: "new-york",
         name: "New York",
         country: "USA",
         coordinates: { lat: 40.7128, lng: -74.006 },
-        period: "May 1888",
-        shortDescription: "Brief stay before sailing to Europe",
-      },
-    ],
-  },
-  {
-    id: "japan",
-    name: "Japan",
-    slug: "japan",
-    coordinates: { lat: 35.6762, lng: 139.6503 },
-    period: "February-April 1888",
-    shortDescription:
-      "Admiration for Japanese culture, met Seiko Usui.",
-    color: "#e63946",
-    cities: [
-      {
-        id: "yokohama",
-        name: "Yokohama",
-        country: "Japan",
-        coordinates: { lat: 35.4437, lng: 139.638 },
-        period: "February 1888",
-        shortDescription: "Arrival port, first impressions of Japan",
-      },
-      {
-        id: "tokyo",
-        name: "Tokyo",
-        country: "Japan",
-        coordinates: { lat: 35.6762, lng: 139.6503 },
-        period: "February-April 1888",
-        shortDescription:
-          "Met Seiko Usui, studied Japanese progress",
-      },
-    ],
-  },
-  {
-    id: "london",
-    name: "London",
-    slug: "london",
-    coordinates: { lat: 51.5074, lng: -0.1278 },
-    period: "1888-1889",
-    shortDescription:
-      "British Museum research, annotated Morga's Sucesos de las Islas Filipinas.",
-    color: "#457b9d",
-    cities: [
-      {
-        id: "london-city",
-        name: "London",
-        country: "England",
-        coordinates: { lat: 51.5074, lng: -0.1278 },
-        period: "1888-1889",
-        shortDescription:
-          "British Museum research, historical annotations",
+        period: "May 13-16, 1888",
+        shortDescription: "Final stop, visited Statue of Liberty, departed for Liverpool",
       },
     ],
   },
 ];
 
-// Detailed Location Data
+// Detailed Location Data - USA Locations
 export const locationDetails: Record<string, LocationDetails> = {
-  madrid: {
-    id: "madrid-details",
-    cityId: "madrid",
-    title: "Madrid: The Awakening",
-    period: "1882-1885",
-    overview:
-      "Jose Rizal arrived in Madrid in 1882 to pursue medicine at the Universidad Central de Madrid. Here, he immersed himself in European liberal thought, joined Filipino student organizations, and began developing his nationalist consciousness. Madrid became the crucible where Rizal transformed from a brilliant student into a revolutionary thinker.",
-    activities: [
-      "Enrolled at Universidad Central de Madrid for medicine",
-      "Studied Philosophy and Letters simultaneously",
-      "Joined the Circulo Hispano-Filipino",
-      "Wrote for La Solidaridad newspaper",
-      "Attended tertulias (literary gatherings)",
-      "Mastered multiple European languages",
-    ],
-    significance:
-      "Madrid was where Rizal's political awakening occurred. Exposure to liberal European ideas and the contrast with Spanish colonial oppression in the Philippines crystallized his reform advocacy.",
-    historicalEvents: [
-      {
-        id: "madrid-1",
-        date: "November 3, 1882",
-        title: "Arrival in Madrid",
-        description:
-          "Rizal arrived in Madrid after a month-long voyage from Manila via Barcelona.",
-        location: "Madrid, Spain",
-        significance: "Beginning of his European education and exposure to liberal ideas",
-      },
-      {
-        id: "madrid-2",
-        date: "1884",
-        title: "Speech at Banquet for Luna and Hidalgo",
-        description:
-          "Delivered the famous 'Brindis' speech honoring Filipino painters Juan Luna and Felix Resurreccion Hidalgo.",
-        location: "Restaurant Ingles, Madrid",
-        significance:
-          "Demonstrated Filipino intellectual capability and nationalist sentiment",
-      },
-    ],
-    keyFigures: [
-      "Marcelo H. del Pilar",
-      "Graciano Lopez Jaena",
-      "Juan Luna",
-      "Felix Resurreccion Hidalgo",
-      "Pedro Paterno",
-    ],
-    quotes: [
-      {
-        text: "He who does not know how to look back at where he came from will never get to his destination.",
-        source: "Jose Rizal",
-        date: "1882",
-      },
-    ],
-  },
-  paris: {
-    id: "paris-details",
-    cityId: "paris",
-    title: "Paris: The City of Light",
-    period: "1885-1886",
-    overview:
-      "In Paris, Rizal studied ophthalmology under the renowned Dr. Louis de Wecker at the Hôpital Lariboisière. Beyond medicine, he absorbed French culture, visited the Louvre, and witnessed the intellectual ferment of the French capital. Paris refined his worldview and artistic sensibilities.",
-    activities: [
-      "Trained in ophthalmology under Dr. Louis de Wecker",
-      "Worked at Hôpital Lariboisière",
-      "Visited the Louvre and other cultural institutions",
-      "Attended scientific conferences",
-      "Corresponded with family in the Philippines",
-      "Practiced sculpting and painting",
-    ],
-    significance:
-      "Paris advanced Rizal's medical expertise and exposed him to French Enlightenment ideals of liberty, equality, and fraternity that influenced his writings.",
-    historicalEvents: [
-      {
-        id: "paris-1",
-        date: "1885",
-        title: "Apprenticeship with Dr. Wecker",
-        description:
-          "Began intensive training in ophthalmology, specializing in eye surgery techniques.",
-        location: "Hôpital Lariboisière, Paris",
-        significance: "Gained expertise he would later use to help his mother and others",
-      },
-    ],
-    keyFigures: [
-      "Dr. Louis de Wecker",
-      "Juan Luna",
-      "Felix Pardo de Tavera",
-      "Valentin Ventura",
-    ],
-    literaryWorks: ["Began drafts of Noli Me Tangere"],
-    quotes: [
-      {
-        text: "The youth is the hope of our future.",
-        source: "Jose Rizal",
-      },
-    ],
-  },
-  heidelberg: {
-    id: "heidelberg-details",
-    cityId: "heidelberg",
-    title: "Heidelberg: The Scholar's Haven",
-    period: "1886",
-    overview:
-      "Rizal spent several months in Heidelberg, continuing his ophthalmology studies at the university clinic. The picturesque German town provided a serene environment where he worked intensively on his novel Noli Me Tangere. Heidelberg's academic atmosphere nurtured both his medical and literary pursuits.",
-    activities: [
-      "Continued ophthalmology training at University of Heidelberg",
-      "Worked on Noli Me Tangere manuscript",
-      "Explored the Heidelberg Castle and surroundings",
-      "Studied German language and literature",
-      "Corresponded with Blumentritt about Philippine history",
-    ],
-    significance:
-      "In Heidelberg's peaceful setting, Rizal made significant progress on Noli Me Tangere while perfecting his surgical skills.",
-    historicalEvents: [
-      {
-        id: "heidelberg-1",
-        date: "April 1886",
-        title: "Arrival in Heidelberg",
-        description:
-          "Moved to Heidelberg to study at the university's eye clinic.",
-        location: "Heidelberg, Germany",
-        significance: "Combined medical advancement with creative writing",
-      },
-    ],
-    keyFigures: [
-      "Dr. Otto Becker",
-      "Ferdinand Blumentritt (correspondent)",
-    ],
-    literaryWorks: ["Noli Me Tangere (in progress)"],
-  },
-  berlin: {
-    id: "berlin-details",
-    cityId: "berlin",
-    title: "Berlin: The Publication",
-    period: "1886-1887",
-    overview:
-      "Berlin marked a pivotal moment in Rizal's life—the publication of Noli Me Tangere in March 1887. With financial help from Maximo Viola, Rizal saw his masterwork printed at Berliner Buchdruckerei-Actien-Gesellschaft. He also conducted scientific research and joined learned societies.",
-    activities: [
-      "Published Noli Me Tangere (March 1887)",
-      "Attended lectures at University of Berlin",
-      "Conducted research in ethnology",
-      "Joined the Berlin Ethnological Society",
-      "Visited museums and scientific institutions",
-      "Collaborated with German scientists",
-    ],
-    significance:
-      "The publication of Noli Me Tangere in Berlin launched Rizal's legacy as the voice against Spanish colonial oppression.",
-    historicalEvents: [
-      {
-        id: "berlin-1",
-        date: "March 21, 1887",
-        title: "Publication of Noli Me Tangere",
-        description:
-          "Noli Me Tangere was published in Berlin with help from Maximo Viola.",
-        location: "Berlin, Germany",
-        significance:
-          "The novel exposed Spanish friar abuses and ignited Philippine nationalism",
-      },
-      {
-        id: "berlin-2",
-        date: "1887",
-        title: "Joined Ethnological Society",
-        description:
-          "Became a member of the Berlin Ethnological Society and contributed research on Philippine ethnology.",
-        location: "Berlin, Germany",
-        significance: "Established Rizal's scientific credentials internationally",
-      },
-    ],
-    keyFigures: [
-      "Maximo Viola",
-      "Rudolf Virchow",
-      "Adolf Bastian",
-    ],
-    literaryWorks: ["Noli Me Tangere (published)"],
-    quotes: [
-      {
-        text: "I have written Noli Me Tangere with the aim of exposing the cancer of my country.",
-        source: "Jose Rizal",
-        date: "1887",
-      },
-    ],
-  },
-  "hong-kong": {
-    id: "hong-kong-details",
-    cityId: "hong-kong",
-    title: "Hong Kong: The Exile's Haven",
-    period: "1888, 1891-1892",
-    overview:
-      "Hong Kong served as Rizal's refuge and base of operations during critical periods. In 1891-1892, he established a successful ophthalmology practice, treating patients including his mother. From Hong Kong, he organized the Liga Filipina and planned his fateful return to the Philippines.",
-    activities: [
-      "Established ophthalmology practice at 5 D'Aguilar Street",
-      "Treated his mother's eye condition",
-      "Organized the Liga Filipina",
-      "Wrote political manifestos",
-      "Corresponded with revolutionaries",
-      "Planned return to Philippines",
-    ],
-    significance:
-      "Hong Kong was where Rizal balanced his medical profession with revolutionary organizing before his final return to the Philippines.",
-    historicalEvents: [
-      {
-        id: "hk-1",
-        date: "November 1891",
-        title: "Established Medical Practice",
-        description:
-          "Opened an ophthalmology clinic serving both Filipino and Chinese patients.",
-        location: "5 D'Aguilar Street, Hong Kong",
-        significance: "Demonstrated his medical expertise while in exile",
-      },
-      {
-        id: "hk-2",
-        date: "1892",
-        title: "Operated on Mother's Eyes",
-        description:
-          "Successfully treated Teodora Alonso's cataracts.",
-        location: "Hong Kong",
-        significance: "Fulfilled his long-held wish to cure his mother's blindness",
-      },
-    ],
-    keyFigures: [
-      "Teodora Alonso (mother)",
-      "Jose Maria Basa",
-      "Lorenzo Mariano",
-    ],
-  },
-  macao: {
-    id: "macao-details",
-    cityId: "macao",
-    title: "Macao: Portuguese Outpost",
-    period: "1888",
-    overview:
-      "Rizal's brief visit to Macao in 1888 allowed him to observe Portuguese colonial administration, which he compared with Spanish rule in the Philippines. The visit was part of his broader Asian journey.",
-    activities: [
-      "Observed Portuguese colonial governance",
-      "Visited historic churches and sites",
-      "Compared colonial systems",
-      "Documented observations in letters",
-    ],
-    significance:
-      "Macao provided comparative perspective on different colonial approaches in Asia.",
-    historicalEvents: [
-      {
-        id: "macao-1",
-        date: "February 1888",
-        title: "Visit to Macao",
-        description:
-          "Brief visit to the Portuguese colony during his Asian travels.",
-        location: "Macao",
-        significance: "Comparative study of colonial systems",
-      },
-    ],
-    keyFigures: [],
-  },
   "san-francisco": {
     id: "san-francisco-details",
     cityId: "san-francisco",
     title: "San Francisco: Gateway to America",
-    period: "April 1888",
+    period: "April 28 - May 6, 1888",
     overview:
-      "Rizal arrived in San Francisco aboard the steamer 'Belgic' and experienced the humiliation of racial quarantine. Chinese passengers, including Rizal who was mistaken for Chinese, were detained while white passengers disembarked freely. This experience deepened his understanding of racial discrimination.",
+      "José Rizal first saw America on April 28, 1888, arriving aboard the steamer Belgic. Although the United States was known as a land of freedom and democracy, Rizal's first impression was disappointing, marked by racial prejudice. The ship was placed under quarantine for 6 days—officials claimed there was a cholera epidemic in the Far East, but Rizal realized this was actually a political move to stop 643 Chinese 'coolies' (laborers) from entering the US to protect white laborers' jobs. He observed an obvious injustice: while passengers were detained, 700 bales of valuable Chinese silk were unloaded without fumigation. Once allowed ashore on May 4, he stayed at the Palace Hotel ($4 a day) and walked down Market Street, which he called the best street in the city. The President at the time was Grover Cleveland.",
     activities: [
-      "Arrived aboard SS Belgic",
-      "Experienced quarantine discrimination",
-      "Observed American society and customs",
-      "Documented racial treatment in letters",
-      "Prepared for transcontinental journey",
+      "Arrived aboard steamer SS Belgic on April 28, 1888",
+      "Detained in quarantine for 6 days (April 28 - May 4)",
+      "Observed 700 bales of silk unloaded without fumigation while passengers were held",
+      "Registered at the Palace Hotel on May 4 ($4 per day)",
+      "Walked down Market Street, described it as 'the best street in the city'",
+      "Observed American life and society for two days",
+      "Documented racial treatment of Chinese and Black people by white Americans",
     ],
     significance:
-      "San Francisco exposed Rizal to American racial politics, tempering his admiration for American democracy.",
+      "San Francisco exposed Rizal to American racial politics and the contradiction between democratic ideals and racist practices. The quarantine experience revealed that health concerns were influenced by racial and economic bias—a 'land of freedom but only for the whites.'",
     historicalEvents: [
       {
         id: "sf-1",
         date: "April 28, 1888",
         title: "Arrival and Quarantine",
         description:
-          "Ship quarantined; Asian passengers detained while white passengers allowed to disembark.",
+          "Rizal arrived on the steamer Belgic on a Saturday morning. The ship was placed under quarantine, ostensibly due to cholera concerns from the Far East. In reality, it was a political move to prevent 643 Chinese laborers from entering the US.",
         location: "San Francisco Harbor",
-        significance: "Direct experience of racial discrimination in America",
+        significance: "Direct experience of racial discrimination disguised as health policy",
+      },
+      {
+        id: "sf-2",
+        date: "May 4, 1888",
+        title: "Released from Quarantine",
+        description:
+          "After 6 days of detention, Rizal was officially allowed to go ashore on Friday afternoon. He registered at the Palace Hotel, one of the finest hotels in San Francisco.",
+        location: "Palace Hotel, San Francisco",
+        significance: "Beginning of his observation of American society",
       },
     ],
     keyFigures: [],
     quotes: [
       {
         text: "America is the land par excellence of freedom but only for the whites.",
-        source: "Jose Rizal",
-        date: "April 1888",
+        source: "Jose Rizal, Letter to Mariano Ponce",
+        date: "July 27, 1888",
       },
     ],
   },
@@ -467,26 +109,49 @@ export const locationDetails: Record<string, LocationDetails> = {
     id: "oakland-details",
     cityId: "oakland",
     title: "Oakland: Transcontinental Departure",
-    period: "April 1888",
+    period: "May 6, 1888",
     overview:
-      "From Oakland, Rizal boarded the transcontinental railroad that would take him across America. The journey allowed him to observe the vast American landscape and reflect on the nation's contradictions.",
+      "On Sunday, May 6, 1888, Rizal left San Francisco for Oakland, crossing San Francisco Bay by ferry. From Oakland, he boarded the transcontinental railroad to travel across the American continent. This week-long journey took him through Sacramento (where he had supper), Reno, Nevada (breakfast on May 7), Utah (Ogden and Salt Lake City on May 8, where he admired the Mormon influence and noted that with good irrigation the desert could be a paradise), Colorado (May 9, where he woke up to snow and pine trees but had a bad experience with an overcharging porter), Nebraska and Omaha (May 10, where he noted the Missouri River was 'twice as wide as the Pasig River'), and Chicago (May 11).",
     activities: [
-      "Boarded transcontinental railroad",
-      "Observed American frontier",
-      "Documented journey in letters",
-      "Reflected on American contradictions",
+      "Crossed San Francisco Bay by ferry on May 6",
+      "Boarded transcontinental railroad in Oakland",
+      "Had supper in Sacramento on May 6",
+      "Slept inside the train coach",
+      "Breakfast in Reno, Nevada on May 7 ('The Biggest Little City in the World')",
+      "Passed through Utah (Ogden, Salt Lake City) on May 8, impressed by Mormon influence",
+      "Crossed Colorado on May 9, saw snow and pine trees",
+      "Reached Omaha, Nebraska on May 10",
+      "Arrived in Chicago on May 11",
     ],
     significance:
-      "Oakland was the starting point of Rizal's cross-country American observation.",
+      "Oakland was the starting point of Rizal's transcontinental rail journey, allowing him to observe the vast American landscape, its material progress (huge farms, busy factories), and compare it with the Philippines and Europe.",
     historicalEvents: [
       {
         id: "oakland-1",
-        date: "May 1888",
-        title: "Transcontinental Rail Journey",
+        date: "May 6, 1888",
+        title: "Transcontinental Rail Journey Begins",
         description:
-          "Departed Oakland on the transcontinental railroad to New York.",
+          "Rizal departed San Francisco via ferry to Oakland, then boarded the transcontinental railroad. He had a 75-cent dinner in Sacramento and slept in the train coach.",
         location: "Oakland, California",
-        significance: "Witnessed American expansion and development",
+        significance: "Beginning of his cross-country observation of America",
+      },
+      {
+        id: "oakland-2",
+        date: "May 7, 1888",
+        title: "Reno, Nevada",
+        description:
+          "Early morning breakfast in Reno, which he called 'The Biggest Little City in the World.'",
+        location: "Reno, Nevada",
+        significance: "Continued observation of American frontier",
+      },
+      {
+        id: "oakland-3",
+        date: "May 10, 1888",
+        title: "Nebraska Observations",
+        description:
+          "Reached Omaha, describing Nebraska as 'a vast and plain country.' He noted that the Missouri River was twice as wide as the Pasig River, showing his habit of relating foreign places to his homeland.",
+        location: "Omaha, Nebraska",
+        significance: "Comparative observations between America and the Philippines",
       },
     ],
     keyFigures: [],
@@ -494,298 +159,245 @@ export const locationDetails: Record<string, LocationDetails> = {
   "new-york": {
     id: "new-york-details",
     cityId: "new-york",
-    title: "New York: Final American Stop",
-    period: "May 1888",
+    title: "New York: The Big Town",
+    period: "May 13-16, 1888",
     overview:
-      "Rizal spent a brief time in New York before sailing to Europe. He observed the bustling metropolis, visited significant landmarks, and reflected on American industrial progress and social contradictions.",
+      "On Sunday morning, May 13, 1888, Rizal arrived in New York City, which he referred to as 'the big town.' He traveled through Albany along the Hudson River, which he said was beautiful but 'lonelier than the Pasig.' He stayed for three days at the Fifth Avenue Hotel. During his stay, he visited various scenic and historical places and was deeply inspired by the memorial to George Washington. Rizal admired Washington greatly and wrote to his friend Mariano Ponce that Washington was 'a great man who, in his opinion, had no equal in the country.' He also saw the Statue of Liberty, which was only 2 years old at the time. On May 16, he departed for Liverpool, England, on the City of Rome, then the second-largest ship in the world.",
     activities: [
-      "Visited the Statue of Liberty",
-      "Observed urban American life",
-      "Prepared for Atlantic crossing",
-      "Documented observations",
+      "Arrived on Sunday morning, May 13, 1888",
+      "Traveled through Albany along the Hudson River",
+      "Lodged at the Fifth Avenue Hotel for 3 days",
+      "Visited the memorial to George Washington",
+      "Saw the Statue of Liberty (only 2 years old at the time)",
+      "Visited various scenic and historical places",
+      "Departed May 16 on the City of Rome (second-largest ship in the world)",
     ],
     significance:
-      "New York represented American industrial might and served as Rizal's departure point for Europe.",
+      "New York represented American industrial might and democratic symbolism (Washington's memorial, Statue of Liberty). It served as Rizal's final American stop before sailing to London, where he would begin his historical research at the British Museum.",
     historicalEvents: [
       {
         id: "ny-1",
         date: "May 13, 1888",
+        title: "Arrival in New York",
+        description:
+          "Rizal arrived in New York City on Sunday morning after traveling through Albany along the Hudson River. He stayed at the Fifth Avenue Hotel.",
+        location: "New York City",
+        significance: "Final stop in America before crossing the Atlantic",
+      },
+      {
+        id: "ny-2",
+        date: "May 13-16, 1888",
+        title: "Sightseeing in New York",
+        description:
+          "Visited the memorial to George Washington (whom he deeply admired, calling him 'a great man who had no equal in the country') and saw the Statue of Liberty, which was only 2 years old.",
+        location: "New York City",
+        significance: "Observed symbols of American democracy and freedom",
+      },
+      {
+        id: "ny-3",
+        date: "May 16, 1888",
         title: "Departure for Liverpool",
         description:
-          "Sailed from New York to Liverpool aboard the 'City of Rome'.",
+          "Sailed from New York to Liverpool, England, aboard the City of Rome, then the second-largest ship in the world.",
         location: "New York Harbor",
-        significance: "Concluded American transit, began journey to London",
-      },
-    ],
-    keyFigures: [],
-  },
-  yokohama: {
-    id: "yokohama-details",
-    cityId: "yokohama",
-    title: "Yokohama: First Glimpse of Japan",
-    period: "February 1888",
-    overview:
-      "Rizal's arrival in Yokohama marked his first encounter with Japan, a nation he greatly admired for its rapid modernization while preserving cultural identity. The port city impressed him with its blend of tradition and progress.",
-    activities: [
-      "Arrived aboard steamer from Hong Kong",
-      "First observations of Japanese society",
-      "Noted cleanliness and order",
-      "Admired Japanese work ethic",
-      "Compared with Philippine conditions",
-    ],
-    significance:
-      "Yokohama introduced Rizal to Japan's successful modernization, offering a model he wished the Philippines could emulate.",
-    historicalEvents: [
-      {
-        id: "yokohama-1",
-        date: "February 28, 1888",
-        title: "Arrival in Japan",
-        description:
-          "Arrived in Yokohama, beginning his 45-day stay in Japan.",
-        location: "Yokohama Port",
-        significance: "Start of influential Japanese experience",
-      },
-    ],
-    keyFigures: [],
-  },
-  tokyo: {
-    id: "tokyo-details",
-    cityId: "tokyo",
-    title: "Tokyo: Love and Admiration",
-    period: "February-April 1888",
-    overview:
-      "Tokyo captivated Rizal with its blend of ancient traditions and Meiji modernization. Here he met Seiko Usui (O-Sei-San), a Japanese woman with whom he developed a romantic attachment. He studied Japanese language, visited temples, and admired the nation's progress.",
-    activities: [
-      "Met and courted Seiko Usui (O-Sei-San)",
-      "Studied Japanese language",
-      "Visited Shinto shrines and Buddhist temples",
-      "Observed Meiji reforms",
-      "Attended theater performances",
-      "Admired cherry blossoms at Ueno Park",
-    ],
-    significance:
-      "Tokyo showed Rizal how an Asian nation could modernize while preserving its identity—a lesson he hoped the Philippines would learn.",
-    historicalEvents: [
-      {
-        id: "tokyo-1",
-        date: "March 1888",
-        title: "Met Seiko Usui",
-        description:
-          "Met O-Sei-San, with whom he developed a romantic relationship during his stay.",
-        location: "Tokyo, Japan",
-        significance: "One of Rizal's significant romantic relationships",
-      },
-      {
-        id: "tokyo-2",
-        date: "April 13, 1888",
-        title: "Departure from Japan",
-        description:
-          "Left Japan for the United States, bidding farewell to O-Sei-San.",
-        location: "Yokohama Port",
-        significance: "Ended influential Japanese sojourn",
+        significance: "Concluded American transit, began journey to London for historical research",
       },
     ],
     keyFigures: [
-      "Seiko Usui (O-Sei-San)",
-      "Juan Perez Caballero (Spanish diplomat)",
+      "George Washington (admired historical figure)",
     ],
     quotes: [
       {
-        text: "Japan is a model for all countries, but it would be more so for the Philippines which resembles it in many ways.",
-        source: "Jose Rizal",
+        text: "Washington was a great man who, in my opinion, had no equal in this country.",
+        source: "Jose Rizal, Letter to Mariano Ponce",
         date: "1888",
       },
     ],
   },
-  "london-city": {
-    id: "london-details",
-    cityId: "london-city",
-    title: "London: The Historian's Workshop",
-    period: "1888-1889",
+  chicago: {
+    id: "chicago-details",
+    cityId: "chicago",
+    title: "Chicago: The Windy City",
+    period: "May 11, 1888",
     overview:
-      "London was where Rizal became a historian. Spending countless hours in the British Museum, he researched Philippine history and annotated Antonio de Morga's 'Sucesos de las Islas Filipinas' (1609). This scholarly work aimed to prove that Filipinos had a rich pre-colonial civilization.",
+      "On May 11, 1888, Rizal passed through Chicago during his transcontinental rail journey. One of his notable observations was that every tobacco store displayed an Indian (Native American) figure outside, and each one was different. This reflected America's use of Native American images in trade and commerce, despite the poor treatment of Indigenous peoples—another contradiction Rizal noted between American ideals and reality.",
     activities: [
-      "Researched at the British Museum Reading Room",
-      "Annotated Morga's 'Sucesos de las Islas Filipinas'",
-      "Copied historical documents",
-      "Corresponded with fellow reformists",
-      "Wrote articles for La Solidaridad",
-      "Attended lectures and cultural events",
+      "Passed through Chicago on May 11, 1888",
+      "Observed Indian figures outside tobacco stores",
+      "Noted each wooden Indian statue was different",
+      "Reflected on America's treatment of Indigenous peoples",
     ],
     significance:
-      "London enabled Rizal's historical research proving Filipino civilization predated Spanish colonization, countering colonial narratives.",
+      "Chicago provided Rizal with another example of American contradictions: the commercialization of Native American imagery while Indigenous peoples faced discrimination and marginalization.",
     historicalEvents: [
       {
-        id: "london-1",
-        date: "May 1888",
-        title: "Arrival in London",
+        id: "chicago-1",
+        date: "May 11, 1888",
+        title: "Transit Through Chicago",
         description:
-          "Arrived in London and took lodgings to begin historical research.",
-        location: "London, England",
-        significance: "Started intensive historical scholarship",
+          "Rizal passed through Chicago and observed the wooden Indian figures displayed outside every tobacco store, each one different from the others.",
+        location: "Chicago, Illinois",
+        significance: "Observed American commercialization of Native American imagery",
       },
+    ],
+    keyFigures: [],
+  },
+  "niagara-falls": {
+    id: "niagara-falls-details",
+    cityId: "niagara-falls",
+    title: "Niagara Falls: Nature's Grandeur",
+    period: "May 12, 1888",
+    overview:
+      "On May 12, 1888, Rizal crossed into Canada and visited the famous Niagara Falls. He spent several hours examining the falls from different viewpoints on the Canadian side. Rizal described Niagara Falls as 'imposing' and 'majestic'—the grandest cascade he had ever seen. He was deeply impressed by its power, beauty, and the mysterious sound that filled the surroundings. However, he also noted that the falls in Los Baños (Philippines) were 'prettier and more mysterious,' showing his continued connection to his homeland even while admiring foreign wonders.",
+    activities: [
+      "Crossed into Canada on May 12, 1888",
+      "Spent several hours examining the falls from different viewpoints",
+      "Observed from the Canadian side",
+      "Compared with the falls in Los Baños, Philippines",
+      "Documented observations in his diary",
+    ],
+    significance:
+      "Niagara Falls impressed Rizal with its natural grandeur, yet he still compared it favorably to Philippine landscapes, revealing his deep attachment to his homeland.",
+    historicalEvents: [
       {
-        id: "london-2",
-        date: "1889",
-        title: "Completed Morga Annotations",
+        id: "niagara-1",
+        date: "May 12, 1888",
+        title: "Visit to Niagara Falls",
         description:
-          "Finished annotating 'Sucesos de las Islas Filipinas' with extensive historical corrections and commentary.",
-        location: "British Museum, London",
-        significance: "Major scholarly contribution to Philippine historiography",
+          "Rizal crossed into Canada and spent several hours examining Niagara Falls from different viewpoints. He described them as 'imposing' and 'majestic,' the grandest cascade he had ever seen, though he thought the falls in Los Baños were 'prettier and more mysterious.'",
+        location: "Niagara Falls, Canada",
+        significance: "Experience of one of the world's great natural wonders, while maintaining connection to Philippine landscapes",
       },
     ],
-    keyFigures: [
-      "Antonio Regidor",
-      "Reinhold Rost (British Museum)",
-    ],
-    literaryWorks: [
-      "Annotated edition of Morga's Sucesos de las Islas Filipinas",
-      "Various articles for La Solidaridad",
-    ],
+    keyFigures: [],
     quotes: [
       {
-        text: "I wish to show that we had our own civilization before the Spaniards came.",
-        source: "Jose Rizal",
-        date: "1889",
+        text: "Niagara Falls is the grandest cascade I have ever seen, though the falls in Los Baños are prettier and more mysterious.",
+        source: "Jose Rizal's Diary",
+        date: "May 12, 1888",
       },
     ],
   },
 };
 
-// Timeline Data
+// Timeline Data - Rizal's American Journey
 export const masterTimeline: TimelineItem[] = [
-  {
-    year: "1882",
-    month: "May",
-    title: "Departure from Manila",
-    description: "Rizal secretly left the Philippines to pursue medical studies in Spain.",
-    location: "Manila, Philippines",
-    type: "departure",
-  },
-  {
-    year: "1882",
-    month: "June",
-    title: "Arrival in Barcelona",
-    description: "First stop in Spain before continuing to Madrid.",
-    location: "Barcelona, Spain",
-    type: "arrival",
-  },
-  {
-    year: "1882",
-    month: "November",
-    title: "Enrolled at Universidad Central",
-    description: "Began medical studies in Madrid.",
-    location: "Madrid, Spain",
-    type: "event",
-  },
-  {
-    year: "1884",
-    month: "June",
-    title: "Brindis Speech",
-    description: "Delivered famous toast honoring Luna and Hidalgo.",
-    location: "Madrid, Spain",
-    type: "event",
-  },
-  {
-    year: "1885",
-    title: "Moved to Paris",
-    description: "Began ophthalmology training under Dr. Wecker.",
-    location: "Paris, France",
-    type: "arrival",
-  },
-  {
-    year: "1886",
-    title: "Heidelberg Studies",
-    description: "Continued medical training while writing Noli Me Tangere.",
-    location: "Heidelberg, Germany",
-    type: "arrival",
-  },
-  {
-    year: "1887",
-    month: "March",
-    title: "Noli Me Tangere Published",
-    description: "The novel was published in Berlin, funded by Maximo Viola.",
-    location: "Berlin, Germany",
-    type: "publication",
-  },
-  {
-    year: "1887",
-    month: "August",
-    title: "Return to Philippines",
-    description: "Brief return home after Noli publication.",
-    location: "Manila, Philippines",
-    type: "arrival",
-  },
-  {
-    year: "1888",
-    month: "February",
-    title: "Arrived in Hong Kong",
-    description: "Fled the Philippines due to persecution.",
-    location: "Hong Kong",
-    type: "arrival",
-  },
-  {
-    year: "1888",
-    month: "February",
-    title: "Japan Sojourn",
-    description: "45-day stay in Japan, met Seiko Usui.",
-    location: "Tokyo, Japan",
-    type: "arrival",
-  },
   {
     year: "1888",
     month: "April",
-    title: "Transit Through USA",
-    description: "Crossed America by train, observed racial discrimination.",
-    location: "San Francisco to New York",
+    day: "28",
+    title: "Arrival in San Francisco",
+    description: "Arrived aboard steamer Belgic, placed under 6-day quarantine due to alleged cholera concerns—actually a political move against Chinese laborers.",
+    location: "San Francisco, USA",
     type: "arrival",
   },
   {
     year: "1888",
     month: "May",
-    title: "Arrived in London",
-    description: "Began research at British Museum.",
-    location: "London, England",
-    type: "arrival",
-  },
-  {
-    year: "1889",
-    title: "Morga Annotations Completed",
-    description: "Finished annotating Sucesos de las Islas Filipinas.",
-    location: "London, England",
-    type: "publication",
-  },
-  {
-    year: "1891",
-    month: "September",
-    title: "El Filibusterismo Published",
-    description: "The sequel to Noli Me Tangere was published in Ghent.",
-    location: "Ghent, Belgium",
-    type: "publication",
-  },
-  {
-    year: "1891",
-    month: "November",
-    title: "Hong Kong Medical Practice",
-    description: "Established ophthalmology practice.",
-    location: "Hong Kong",
+    day: "4",
+    title: "Released from Quarantine",
+    description: "Allowed to go ashore on Friday afternoon. Registered at the Palace Hotel for $4 per day.",
+    location: "San Francisco, USA",
     type: "event",
   },
   {
-    year: "1892",
-    month: "June",
-    title: "Final Return to Philippines",
-    description: "Returned to establish Liga Filipina.",
-    location: "Manila, Philippines",
+    year: "1888",
+    month: "May",
+    day: "5",
+    title: "Explored San Francisco",
+    description: "Walked down Market Street, which he called 'the best street in the city.'",
+    location: "San Francisco, USA",
+    type: "event",
+  },
+  {
+    year: "1888",
+    month: "May",
+    day: "6",
+    title: "Transcontinental Journey Begins",
+    description: "Took ferry to Oakland, boarded transcontinental railroad. Had supper in Sacramento (75 cents).",
+    location: "Oakland, USA",
+    type: "departure",
+  },
+  {
+    year: "1888",
+    month: "May",
+    day: "7",
+    title: "Reno, Nevada",
+    description: "Breakfast in Reno, 'The Biggest Little City in the World.'",
+    location: "Reno, USA",
+    type: "event",
+  },
+  {
+    year: "1888",
+    month: "May",
+    day: "8",
+    title: "Utah Territory",
+    description: "Passed through Ogden and Salt Lake City. Impressed by Mormon influence; noted desert could be paradise with irrigation.",
+    location: "Salt Lake City, USA",
+    type: "event",
+  },
+  {
+    year: "1888",
+    month: "May",
+    day: "9",
+    title: "Colorado Mountains",
+    description: "Woke up to snow and pine trees. Had bad experience with overcharging porter.",
+    location: "Colorado, USA",
+    type: "event",
+  },
+  {
+    year: "1888",
+    month: "May",
+    day: "10",
+    title: "Nebraska Plains",
+    description: "Reached Omaha. Noted Missouri River was 'twice as wide as the Pasig River.'",
+    location: "Omaha, USA",
+    type: "event",
+  },
+  {
+    year: "1888",
+    month: "May",
+    day: "11",
+    title: "Chicago Transit",
+    description: "Passed through Chicago. Observed wooden Indian figures outside every tobacco store, each one different.",
+    location: "Chicago, USA",
+    type: "event",
+  },
+  {
+    year: "1888",
+    month: "May",
+    day: "12",
+    title: "Visited Niagara Falls",
+    description: "Crossed into Canada. Called it 'the grandest cascade' he had ever seen, though the falls in Los Baños were 'prettier and more mysterious.'",
+    location: "Niagara Falls, Canada",
+    type: "event",
+  },
+  {
+    year: "1888",
+    month: "May",
+    day: "13",
+    title: "Arrived in New York City",
+    description: "Arrived on Sunday morning via Albany along the Hudson River. Stayed at Fifth Avenue Hotel.",
+    location: "New York, USA",
     type: "arrival",
   },
   {
-    year: "1892",
-    month: "July",
-    title: "Exile to Dapitan",
-    description: "Arrested and exiled to Dapitan, Mindanao.",
-    location: "Dapitan, Philippines",
+    year: "1888",
+    month: "May",
+    day: "14-15",
+    title: "Sightseeing in New York",
+    description: "Visited Washington Memorial (greatly admired him as 'a great man who had no equal'). Saw the Statue of Liberty, only 2 years old.",
+    location: "New York, USA",
     type: "event",
+  },
+  {
+    year: "1888",
+    month: "May",
+    day: "16",
+    title: "Departed for Liverpool",
+    description: "Sailed on the City of Rome (second-largest ship in the world), concluding his 18-day American transit.",
+    location: "New York, USA",
+    type: "departure",
   },
 ];
 
@@ -838,11 +450,7 @@ export function getLocationDetails(cityId: string): LocationDetails | undefined 
 
 export function getTimelineForRegion(regionId: string): TimelineItem[] {
   const regionLocations: Record<string, string[]> = {
-    europe: ["Madrid", "Barcelona", "Paris", "Heidelberg", "Berlin", "Ghent", "Spain", "France", "Germany", "Belgium"],
-    "hong-kong-macao": ["Hong Kong", "Macao"],
-    usa: ["San Francisco", "New York", "USA"],
-    japan: ["Tokyo", "Japan", "Yokohama"],
-    london: ["London", "England"],
+    usa: ["San Francisco", "Oakland", "Chicago", "Niagara Falls", "New York", "USA", "Canada", "Reno", "Salt Lake City", "Colorado", "Omaha"],
   };
 
   const locations = regionLocations[regionId] || [];

@@ -120,6 +120,7 @@ export interface RegionPageProps {
 export interface TimelineItem {
   year: string;
   month?: string;
+  day?: string;
   title: string;
   description: string;
   location: string;
