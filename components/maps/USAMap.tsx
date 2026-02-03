@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, memo, useEffect } from "react";
+import { useState, useCallback, memo, useEffect, useRef } from "react";
 import {
   ComposableMap,
   Geographies,
@@ -202,64 +202,115 @@ const USAMap = memo(function USAMap({
   const [center, setCenter] = useState<[number, number]>([-96, 38]);
   const [travelProgress, setTravelProgress] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
+  const [showTrail, setShowTrail] = useState(false);
+  const animationRef = useRef<number | null>(null);
 
   const usaRegion = regions.find((r) => r.id === "usa");
   const cities = usaRegion?.cities || [];
+
+  // Cleanup animation on unmount
+  useEffect(() => {
+    return () => {
+      if (animationRef.current) cancelAnimationFrame(animationRef.current);
+    };
+  }, []);
 
   // Auto-zoom and pan to focused city
   useEffect(() => {
     if (autoZoom && focusedCity) {
       const coords = cityCoordinates[focusedCity];
       if (coords) {
+        // Cancel any running animation
+        if (animationRef.current) {
+          cancelAnimationFrame(animationRef.current);
+          animationRef.current = null;
+        }
+
         // If there's a previous city, animate the travel
         if (showTravelAnimation && previousCity && previousCity !== focusedCity) {
           setIsAnimating(true);
+          setShowTrail(true);
           setTravelProgress(0);
 
           const waypoints = getRouteWaypoints(previousCity, focusedCity);
 
           // Calculate appropriate zoom based on route length
           const isLongRoute = waypoints.length > 3;
-          const animationZoom = isLongRoute ? 1.2 : 1.5;
+          const travelZoom = isLongRoute ? 1.2 : 1.5;
+          const destinationZoom = 2.5;
 
-          // Animate travel progress
-          const duration = isLongRoute ? 2000 : 1500; // Longer routes get more time
+          // Phase 1: Travel along route
+          // Phase 2: Smooth zoom into destination
+          const travelDuration = isLongRoute ? 2500 : 1800;
+          const zoomDuration = 800;
+          const totalDuration = travelDuration + zoomDuration;
           const startTime = Date.now();
+
+          // Easing: cubic ease-in-out
+          const easeInOut = (t: number) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
           const animate = () => {
             const elapsed = Date.now() - startTime;
-            const progress = Math.min(elapsed / duration, 1);
+            const totalProgress = Math.min(elapsed / totalDuration, 1);
 
-            // Easing function for smooth animation
-            const eased = 1 - Math.pow(1 - progress, 3);
-            setTravelProgress(eased);
+            if (elapsed <= travelDuration) {
+              // Phase 1: Travel along the route
+              const travelT = Math.min(elapsed / travelDuration, 1);
+              const eased = easeInOut(travelT);
+              setTravelProgress(eased);
 
-            // Pan the map to follow the train
-            if (waypoints.length >= 2) {
-              const currentPos = getPositionAlongPath(waypoints, eased);
-              setCenter(currentPos);
+              if (waypoints.length >= 2) {
+                const currentPos = getPositionAlongPath(waypoints, eased);
+                setCenter(currentPos);
+              }
+
+              // Slightly zoom in as we travel (subtle)
+              const midTravelZoom = travelZoom + (destinationZoom - travelZoom) * 0.15 * eased;
+              setZoom(midTravelZoom);
+            } else {
+              // Phase 2: Smooth zoom into destination
+              const zoomElapsed = elapsed - travelDuration;
+              const zoomT = Math.min(zoomElapsed / zoomDuration, 1);
+              const zoomEased = easeInOut(zoomT);
+
+              setTravelProgress(1);
+
+              // Smoothly interpolate zoom
+              const currentZoomBase = travelZoom + (destinationZoom - travelZoom) * 0.15;
+              const finalZoom = currentZoomBase + (destinationZoom - currentZoomBase) * zoomEased;
+              setZoom(finalZoom);
+
+              // Keep center on destination
+              setCenter(coords);
             }
 
-            if (progress < 1) {
-              requestAnimationFrame(animate);
+            if (totalProgress < 1) {
+              animationRef.current = requestAnimationFrame(animate);
             } else {
+              // Animation complete
               setIsAnimating(false);
               setTravelProgress(1);
-              // Zoom in to destination
               setCenter(coords);
-              setZoom(2.5);
+              setZoom(destinationZoom);
+
+              // Fade out trail after a brief pause
+              setTimeout(() => setShowTrail(false), 600);
             }
           };
 
           // Start zoomed out to see the route
-          setZoom(animationZoom);
+          setZoom(travelZoom);
           if (waypoints.length >= 2) {
-            setCenter(waypoints[0]);
+            // Start centered between origin and destination for a better overview
+            const startCoords = waypoints[0];
+            setCenter(startCoords);
           }
 
-          requestAnimationFrame(animate);
+          animationRef.current = requestAnimationFrame(animate);
         } else {
-          // No animation, just zoom directly
+          // No animation, smoothly zoom to destination
+          setShowTrail(false);
+          setIsAnimating(false);
           setCenter(coords);
           setZoom(2.5);
         }
@@ -394,7 +445,7 @@ const USAMap = memo(function USAMap({
             })}
 
           {/* Travel Animation Line */}
-          {showTravelAnimation && isAnimating && previousCity && focusedCity && (
+          {showTravelAnimation && (isAnimating || showTrail) && previousCity && focusedCity && (
             (() => {
               const waypoints = getRouteWaypoints(previousCity, focusedCity);
               if (waypoints.length < 2) return null;
@@ -404,6 +455,9 @@ const USAMap = memo(function USAMap({
 
               // Get trail waypoints (all points up to current position)
               const trailPoints = getTrailWaypoints(waypoints, travelProgress);
+
+              // Fade out trail opacity when not actively animating
+              const trailOpacity = isAnimating ? 1 : 0.6;
 
               return (
                 <>
@@ -416,34 +470,37 @@ const USAMap = memo(function USAMap({
                       stroke="#c9a227"
                       strokeWidth={4 * markerScale}
                       strokeLinecap="round"
+                      strokeOpacity={trailOpacity}
                     />
                   ))}
-                  {/* Traveling marker */}
-                  <Marker coordinates={currentPos}>
-                    <g>
-                      {/* Glow effect */}
-                      <circle
-                        r={16 * markerScale}
-                        fill="#c9a227"
-                        opacity={0.3}
-                      />
-                      <circle
-                        r={10 * markerScale}
-                        fill="#c9a227"
-                        stroke="#fff"
-                        strokeWidth={2 * markerScale}
-                      />
-                      {/* Train icon shape */}
-                      <rect
-                        x={-4 * markerScale}
-                        y={-3 * markerScale}
-                        width={8 * markerScale}
-                        height={6 * markerScale}
-                        fill="#fff"
-                        rx={1 * markerScale}
-                      />
-                    </g>
-                  </Marker>
+                  {/* Traveling marker - only show during active travel */}
+                  {isAnimating && travelProgress < 1 && (
+                    <Marker coordinates={currentPos}>
+                      <g>
+                        {/* Glow effect */}
+                        <circle
+                          r={16 * markerScale}
+                          fill="#c9a227"
+                          opacity={0.3}
+                        />
+                        <circle
+                          r={10 * markerScale}
+                          fill="#c9a227"
+                          stroke="#fff"
+                          strokeWidth={2 * markerScale}
+                        />
+                        {/* Train icon shape */}
+                        <rect
+                          x={-4 * markerScale}
+                          y={-3 * markerScale}
+                          width={8 * markerScale}
+                          height={6 * markerScale}
+                          fill="#fff"
+                          rx={1 * markerScale}
+                        />
+                      </g>
+                    </Marker>
+                  )}
                 </>
               );
             })()
