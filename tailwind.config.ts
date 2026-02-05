@@ -17,9 +17,9 @@ const config: Config = {
         },
         parchment: "#e8dcc4",
         gold: {
-          accent: "#c9a227",
+          accent: "#8b7a1a",
           light: "#d4af37",
-          dark: "#a67c00",
+          dark: "#6b5d14",
         },
         burgundy: {
           DEFAULT: "#722f37",
@@ -32,9 +32,9 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ["Playfair Display", "serif"],
-        body: ["Crimson Text", "serif"],
-        sans: ["Inter", "sans-serif"],
+        display: ["var(--font-display)", "Playfair Display", "serif"],
+        body: ["var(--font-body)", "Crimson Text", "serif"],
+        sans: ["var(--font-sans)", "Inter", "sans-serif"],
       },
       backgroundImage: {
         "paper-texture": "url('/images/paper-texture.png')",

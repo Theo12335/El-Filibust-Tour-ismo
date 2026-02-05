@@ -148,8 +148,8 @@ export default function MemoryBoard({ onComplete }: MemoryBoardProps) {
 
   const gridCols = {
     easy: "grid-cols-3 sm:grid-cols-4",
-    medium: "grid-cols-4 sm:grid-cols-5",
-    hard: "grid-cols-4 sm:grid-cols-6",
+    medium: "grid-cols-3 sm:grid-cols-4 md:grid-cols-5",
+    hard: "grid-cols-3 sm:grid-cols-4 md:grid-cols-6",
   };
 
   return (

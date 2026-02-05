@@ -521,7 +521,16 @@ const USAMap = memo(function USAMap({
                 coordinates={coordinates}
               >
                 <g
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Visit ${city.name}, stop ${order}`}
                   onClick={() => handleCityClick(city)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      handleCityClick(city);
+                    }
+                  }}
                   onMouseEnter={() => setHoveredCity(city)}
                   onMouseLeave={() => setHoveredCity(null)}
                   style={{ cursor: "pointer" }}

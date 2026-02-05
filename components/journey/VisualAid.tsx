@@ -59,6 +59,12 @@ export default function VisualAid() {
   // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      // Don't capture shortcuts when typing in an input or textarea
+      const tag = (e.target as HTMLElement)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || (e.target as HTMLElement)?.isContentEditable) {
+        return;
+      }
+
       if (e.key === "ArrowRight") {
         goNext();
       } else if (e.key === "ArrowLeft") {
@@ -289,11 +295,11 @@ export default function VisualAid() {
       </div>
 
       {/* Main Content - No Scroll */}
-      <div className="flex-1 flex min-h-0">
+      <div className="flex-1 flex flex-col lg:flex-row min-h-0">
         {/* Left Panel - Map & Info */}
-        <div className="w-2/5 flex flex-col border-r border-sepia-dark/20">
+        <div className="w-full lg:w-2/5 flex flex-col border-b lg:border-b-0 lg:border-r border-sepia-dark/20">
           {/* Map */}
-          <div className="flex-1 p-4 min-h-0 bg-parchment/50">
+          <div className="h-48 sm:h-64 lg:flex-1 p-4 min-h-0 bg-parchment/50">
             <div className="h-full rounded-xl overflow-hidden shadow-vintage">
               <USAMap
                 onCitySelect={(cityId) => {
@@ -336,7 +342,7 @@ export default function VisualAid() {
         </div>
 
         {/* Right Panel - Interactive Content */}
-        <div className="w-3/5 flex flex-col min-h-0 bg-sepia-light">
+        <div className="w-full lg:w-3/5 flex-1 flex flex-col min-h-0 bg-sepia-light">
           {/* Tabs */}
           <div className="flex-shrink-0 flex border-b border-sepia-dark/20">
             <button
@@ -711,15 +717,15 @@ export default function VisualAid() {
           <button
             onClick={goPrev}
             disabled={currentIndex === 0}
-            className="flex items-center gap-2 px-4 py-2 bg-sepia hover:bg-sepia-dark/10 disabled:opacity-30 disabled:cursor-not-allowed rounded-lg text-sepia-dark font-medium transition-colors border border-sepia-dark/20"
+            className="flex items-center gap-1 sm:gap-2 px-2 sm:px-4 py-2 bg-sepia hover:bg-sepia-dark/10 disabled:opacity-30 disabled:cursor-not-allowed rounded-lg text-sepia-dark font-medium transition-colors border border-sepia-dark/20"
           >
             <ChevronLeft className="w-5 h-5" />
-            <span>Previous</span>
+            <span className="hidden sm:inline">Previous</span>
           </button>
 
           {/* Progress */}
           <div className="flex items-center gap-4">
-            <div className="flex items-center gap-2">
+            <div className="hidden sm:flex items-center gap-2">
               {broadcastSegments.map((_, index) => (
                 <div
                   key={index}
@@ -742,9 +748,9 @@ export default function VisualAid() {
           <button
             onClick={goNext}
             disabled={currentIndex === broadcastSegments.length - 1}
-            className="flex items-center gap-2 px-6 py-2 bg-burgundy hover:bg-burgundy-light disabled:opacity-30 disabled:cursor-not-allowed rounded-lg text-sepia-light font-medium transition-colors shadow-vintage"
+            className="flex items-center gap-1 sm:gap-2 px-3 sm:px-6 py-2 bg-burgundy hover:bg-burgundy-light disabled:opacity-30 disabled:cursor-not-allowed rounded-lg text-sepia-light font-medium transition-colors shadow-vintage"
           >
-            <span>Next</span>
+            <span className="hidden sm:inline">Next</span>
             <ChevronRight className="w-5 h-5" />
           </button>
         </div>

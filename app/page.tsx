@@ -95,7 +95,7 @@ export default function HomePage() {
         <svg className="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none">
           <defs>
             <pattern id="mapGrid" width="100" height="100" patternUnits="userSpaceOnUse">
-              <path d="M 100 0 L 0 0 0 100" fill="none" stroke="currentColor" strokeWidth="0.5" className="text-burgundy" opacity="0.07"/>
+              <path d="M 100 0 L 0 0 0 100" fill="none" stroke="currentColor" strokeWidth="0.5" className="text-burgundy" opacity="0.07" />
             </pattern>
             <linearGradient id="journeyGradient" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="var(--gold-accent)" />
@@ -117,22 +117,21 @@ export default function HomePage() {
             transition={{ duration: 3, ease: "easeInOut" }}
           />
           {/* Animated dot traveling along path */}
-          <motion.circle
-            r="6"
-            fill="var(--gold-accent)"
-            initial={{ offsetDistance: "0%" }}
-            animate={{ offsetDistance: "100%" }}
-            transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-            style={{ offsetPath: "path('M 80 420 Q 200 380 400 350 T 700 300 T 1000 280 T 1300 250')" }}
-          >
+          <circle r="6" fill="var(--gold-accent)">
+            <animateMotion
+              dur="8s"
+              repeatCount="indefinite"
+              path="M 80 420 Q 200 380 400 350 T 700 300 T 1000 280 T 1300 250"
+            />
             <animate attributeName="opacity" values="1;0.5;1" dur="1s" repeatCount="indefinite" />
-          </motion.circle>
+          </circle>
         </svg>
 
         {/* Sparkles */}
         {[...Array(12)].map((_, i) => (
           <motion.div
             key={i}
+            aria-hidden="true"
             className="absolute w-1 h-1 bg-gold-accent rounded-full"
             style={{
               left: `${10 + (i * 7.5)}%`,
@@ -153,24 +152,25 @@ export default function HomePage() {
 
         {/* Compass Rose - Top Right */}
         <motion.div
+          aria-hidden="true"
           className="absolute top-16 right-8 md:right-16 w-36 h-36 md:w-56 md:h-56"
           animate={{ rotate: 360 }}
           transition={{ duration: 120, repeat: Infinity, ease: "linear" }}
         >
           <svg viewBox="0 0 100 100" className="w-full h-full text-burgundy opacity-[0.12]">
-            <circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" strokeWidth="0.5"/>
-            <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" strokeWidth="1"/>
-            <circle cx="50" cy="50" r="35" fill="none" stroke="currentColor" strokeWidth="0.5"/>
-            <circle cx="50" cy="50" r="25" fill="none" stroke="currentColor" strokeWidth="0.3"/>
+            <circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" strokeWidth="0.5" />
+            <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" strokeWidth="1" />
+            <circle cx="50" cy="50" r="35" fill="none" stroke="currentColor" strokeWidth="0.5" />
+            <circle cx="50" cy="50" r="25" fill="none" stroke="currentColor" strokeWidth="0.3" />
             {/* 8-point star */}
-            <path d="M50 2 L52 45 L50 50 L48 45 Z" fill="currentColor"/>
-            <path d="M50 98 L48 55 L50 50 L52 55 Z" fill="currentColor" opacity="0.5"/>
-            <path d="M2 50 L45 48 L50 50 L45 52 Z" fill="currentColor" opacity="0.5"/>
-            <path d="M98 50 L55 52 L50 50 L55 48 Z" fill="currentColor" opacity="0.5"/>
-            <path d="M15 15 L47 47 L50 50 L45 47 Z" fill="currentColor" opacity="0.3"/>
-            <path d="M85 85 L53 53 L50 50 L55 53 Z" fill="currentColor" opacity="0.3"/>
-            <path d="M85 15 L53 47 L50 50 L53 45 Z" fill="currentColor" opacity="0.3"/>
-            <path d="M15 85 L47 53 L50 50 L45 53 Z" fill="currentColor" opacity="0.3"/>
+            <path d="M50 2 L52 45 L50 50 L48 45 Z" fill="currentColor" />
+            <path d="M50 98 L48 55 L50 50 L52 55 Z" fill="currentColor" opacity="0.5" />
+            <path d="M2 50 L45 48 L50 50 L45 52 Z" fill="currentColor" opacity="0.5" />
+            <path d="M98 50 L55 52 L50 50 L55 48 Z" fill="currentColor" opacity="0.5" />
+            <path d="M15 15 L47 47 L50 50 L45 47 Z" fill="currentColor" opacity="0.3" />
+            <path d="M85 85 L53 53 L50 50 L55 53 Z" fill="currentColor" opacity="0.3" />
+            <path d="M85 15 L53 47 L50 50 L53 45 Z" fill="currentColor" opacity="0.3" />
+            <path d="M15 85 L47 53 L50 50 L45 53 Z" fill="currentColor" opacity="0.3" />
             <text x="50" y="8" textAnchor="middle" fontSize="5" fill="currentColor" fontWeight="bold">N</text>
             <text x="50" y="97" textAnchor="middle" fontSize="5" fill="currentColor">S</text>
             <text x="5" y="51" textAnchor="middle" fontSize="5" fill="currentColor">W</text>
@@ -187,19 +187,20 @@ export default function HomePage() {
 
         {/* Ship Silhouette - Bottom Left */}
         <motion.div
+          aria-hidden="true"
           className="absolute bottom-28 left-5 md:left-12 w-28 md:w-48 opacity-[0.12]"
           animate={{ y: [0, -15, 0], x: [0, 8, 0], rotate: [0, 2, 0, -2, 0] }}
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
         >
           <svg viewBox="0 0 120 60" className="w-full text-burgundy">
             {/* Hull */}
-            <path d="M10 50 Q60 60 110 50 L100 40 L20 40 Z" fill="currentColor"/>
+            <path d="M10 50 Q60 60 110 50 L100 40 L20 40 Z" fill="currentColor" />
             {/* Main mast and sail */}
-            <path d="M60 40 L60 8 L62 8 L62 40 Z" fill="currentColor"/>
-            <path d="M62 10 L95 35 L62 35 Z" fill="currentColor" opacity="0.8"/>
+            <path d="M60 40 L60 8 L62 8 L62 40 Z" fill="currentColor" />
+            <path d="M62 10 L95 35 L62 35 Z" fill="currentColor" opacity="0.8" />
             {/* Secondary mast */}
-            <path d="M35 40 L35 18 L37 18 L37 40 Z" fill="currentColor"/>
-            <path d="M37 20 L20 35 L37 35 Z" fill="currentColor" opacity="0.6"/>
+            <path d="M35 40 L35 18 L37 18 L37 40 Z" fill="currentColor" />
+            <path d="M37 20 L20 35 L37 35 Z" fill="currentColor" opacity="0.6" />
             {/* Flag */}
             <motion.path
               d="M60 8 L60 5 L75 6.5 L60 8"
@@ -222,6 +223,7 @@ export default function HomePage() {
 
         {/* Vintage Stamp - Top Left */}
         <motion.div
+          aria-hidden="true"
           className="absolute top-24 left-8 md:left-20 opacity-[0.15]"
           animate={{ rotate: [-5, -3, -5] }}
           transition={{ duration: 4, repeat: Infinity }}
@@ -235,31 +237,32 @@ export default function HomePage() {
 
         {/* Train Silhouette - Right Side */}
         <motion.div
+          aria-hidden="true"
           className="absolute top-1/2 -right-10 md:right-5 w-32 md:w-48 opacity-[0.08] -translate-y-1/2"
           animate={{ x: [0, -20, 0] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
         >
           <svg viewBox="0 0 150 50" className="w-full text-burgundy">
             {/* Engine */}
-            <rect x="100" y="20" width="40" height="25" rx="3" fill="currentColor"/>
-            <rect x="130" y="10" width="15" height="15" rx="2" fill="currentColor"/>
-            <circle cx="110" cy="45" r="8" fill="currentColor"/>
-            <circle cx="130" cy="45" r="8" fill="currentColor"/>
+            <rect x="100" y="20" width="40" height="25" rx="3" fill="currentColor" />
+            <rect x="130" y="10" width="15" height="15" rx="2" fill="currentColor" />
+            <circle cx="110" cy="45" r="8" fill="currentColor" />
+            <circle cx="130" cy="45" r="8" fill="currentColor" />
             {/* Smoke */}
-            <motion.circle cx="140" cy="5" r="4" fill="currentColor" opacity="0.3" animate={{ cy: [5, -5, 5], opacity: [0.3, 0, 0.3] }} transition={{ duration: 2, repeat: Infinity }}/>
-            <motion.circle cx="135" cy="8" r="3" fill="currentColor" opacity="0.2" animate={{ cy: [8, 0, 8], opacity: [0.2, 0, 0.2] }} transition={{ duration: 2, repeat: Infinity, delay: 0.3 }}/>
+            <motion.circle cx="140" cy="5" r="4" fill="currentColor" opacity="0.3" animate={{ cy: [5, -5, 5], opacity: [0.3, 0, 0.3] }} transition={{ duration: 2, repeat: Infinity }} />
+            <motion.circle cx="135" cy="8" r="3" fill="currentColor" opacity="0.2" animate={{ cy: [8, 0, 8], opacity: [0.2, 0, 0.2] }} transition={{ duration: 2, repeat: Infinity, delay: 0.3 }} />
             {/* Cars */}
-            <rect x="55" y="25" width="40" height="20" rx="2" fill="currentColor" opacity="0.8"/>
-            <circle cx="65" cy="45" r="6" fill="currentColor"/>
-            <circle cx="85" cy="45" r="6" fill="currentColor"/>
-            <rect x="10" y="25" width="40" height="20" rx="2" fill="currentColor" opacity="0.6"/>
-            <circle cx="20" cy="45" r="6" fill="currentColor"/>
-            <circle cx="40" cy="45" r="6" fill="currentColor"/>
+            <rect x="55" y="25" width="40" height="20" rx="2" fill="currentColor" opacity="0.8" />
+            <circle cx="65" cy="45" r="6" fill="currentColor" />
+            <circle cx="85" cy="45" r="6" fill="currentColor" />
+            <rect x="10" y="25" width="40" height="20" rx="2" fill="currentColor" opacity="0.6" />
+            <circle cx="20" cy="45" r="6" fill="currentColor" />
+            <circle cx="40" cy="45" r="6" fill="currentColor" />
           </svg>
         </motion.div>
 
         {/* Floating Decorative Elements */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">
           {/* Glowing orbs */}
           <motion.div
             className="absolute top-1/4 left-1/4 w-72 h-72 bg-gold-accent/15 rounded-full blur-3xl"
@@ -310,7 +313,8 @@ export default function HomePage() {
 
         {/* Animated Corner Frames */}
         <motion.div
-          className="absolute top-6 left-6 w-28 h-28"
+          aria-hidden="true"
+          className="hidden sm:block absolute top-6 left-6 w-28 h-28"
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.5 }}
@@ -324,7 +328,8 @@ export default function HomePage() {
           />
         </motion.div>
         <motion.div
-          className="absolute top-6 right-6 w-28 h-28"
+          aria-hidden="true"
+          className="hidden sm:block absolute top-6 right-6 w-28 h-28"
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.6 }}
@@ -338,7 +343,8 @@ export default function HomePage() {
           />
         </motion.div>
         <motion.div
-          className="absolute bottom-6 left-6 w-28 h-28"
+          aria-hidden="true"
+          className="hidden sm:block absolute bottom-6 left-6 w-28 h-28"
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.7 }}
@@ -352,7 +358,8 @@ export default function HomePage() {
           />
         </motion.div>
         <motion.div
-          className="absolute bottom-6 right-6 w-28 h-28"
+          aria-hidden="true"
+          className="hidden sm:block absolute bottom-6 right-6 w-28 h-28"
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.8 }}
@@ -423,14 +430,14 @@ export default function HomePage() {
 
           {/* Subtitle with animated underline */}
           <div className="relative inline-block mb-4">
-            <motion.p
+            <motion.h2
               className="font-display text-xl md:text-2xl text-gold-accent"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5 }}
             >
               Rizal&apos;s American Journey
-            </motion.p>
+            </motion.h2>
             <motion.div
               className="absolute -bottom-1 left-0 h-0.5 bg-gradient-to-r from-transparent via-gold-accent to-transparent"
               initial={{ width: 0 }}
@@ -483,7 +490,7 @@ export default function HomePage() {
           >
             {[
               { value: "18", label: "Days in America", icon: Calendar },
-              { value: "5", label: "Major Cities", icon: MapPin },
+              { value: "5", label: "Major Locations", icon: MapPin },
               { value: "3,000", label: "Miles Traveled", icon: Train },
               { value: "1888", label: "Year of Visit", icon: Ship },
             ].map((stat, index) => (
@@ -621,7 +628,7 @@ export default function HomePage() {
             </motion.p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
             {[
               {
                 icon: Play,
@@ -796,11 +803,10 @@ export default function HomePage() {
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1 }}
                     whileHover={{ scale: 1.05, y: -2 }}
-                    className={`px-4 py-2 rounded-full text-sm font-medium transition-all shadow-sm ${
-                      selectedCity === city.id
-                        ? "bg-burgundy text-sepia-light shadow-lg"
-                        : "bg-parchment text-sepia-dark hover:bg-gold-accent/20 hover:shadow-md"
-                    }`}
+                    className={`px-4 py-2 rounded-full text-sm font-medium transition-all shadow-sm ${selectedCity === city.id
+                      ? "bg-burgundy text-sepia-light shadow-lg"
+                      : "bg-parchment text-sepia-dark hover:bg-gold-accent/20 hover:shadow-md"
+                      }`}
                   >
                     <MapPin size={14} className="inline mr-1" />
                     {city.name}

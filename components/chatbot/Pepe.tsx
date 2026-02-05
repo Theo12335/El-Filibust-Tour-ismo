@@ -123,7 +123,7 @@ export default function Pepe() {
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
-            className="fixed bottom-6 right-6 z-50"
+            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50"
           >
             {/* Fun fact popup */}
             <AnimatePresence>
@@ -225,7 +225,7 @@ export default function Pepe() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.3, type: "spring", stiffness: 300 }}
-            className="fixed bottom-6 right-6 z-50 w-[90vw] max-w-md h-[70vh] max-h-[600px] flex flex-col bg-parchment rounded-2xl shadow-vintage-lg overflow-hidden border-2 border-gold-accent/30"
+            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[90vw] max-w-md h-[60vh] sm:h-[70vh] max-h-[600px] flex flex-col bg-parchment rounded-2xl shadow-vintage-lg overflow-hidden border-2 border-gold-accent/30"
           >
             {/* Decorative corners */}
             <div className="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-gold-accent/50 rounded-tl-2xl pointer-events-none" />
